@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Nmap",
+    "type": "tool",
+    "category": "network",
+    "price": "free",
+    "description": "The industry-standard network scanner. Discover hosts, open ports, services, and OS fingerprinting with powerful scripting engine (NSE).",
+    "tags": ["recon", "port scanning"]
+  },
+  {
+    "name": "Burp Suite",
+    "type": "tool",
+    "category": "web",
+    "price": "freemium",
+    "description": "The definitive web application security testing toolkit. Intercept, modify, and replay HTTP traffic. Community edition is completely free.",
+    "tags": ["proxy", "bug bounty"]
+  },
+  {
+    "name": "Metasploit",
+    "type": "tool",
+    "category": "exploitation",
+    "price": "free",
+    "description": "The world's most used penetration testing framework. 2000+ exploits, payloads, and auxiliary modules for professional red teamers.",
+    "tags": ["exploit dev", "red team"]
+  },
+  {
+    "name": "TryHackMe",
+    "type": "course",
+    "category": "learning",
+    "price": "freemium",
+    "description": "Gamified cybersecurity training with browser-based labs. Learn ethical hacking through structured paths from beginner to advanced.",
+    "tags": ["ctf", "beginner friendly"]
+  },
+  {
+    "name": "HTB Academy",
+    "type": "course",
+    "category": "learning",
+    "price": "freemium",
+    "description": "Hack The Box's structured learning platform. Job-role aligned paths for penetration testers, SOC analysts, and bug bounty hunters.",
+    "tags": ["web hacking", "network recon"]
+  },
+  {
+    "name": "Shodan",
+    "type": "tool",
+    "category": "osint",
+    "price": "freemium",
+    "description": "The search engine for internet-connected devices. Find exposed servers, webcams, industrial systems, and vulnerable services worldwide.",
+    "tags": ["osint", "attack surface"]
+  },
+  {
+    "name": "eJPT",
+    "type": "course",
+    "category": "learning",
+    "price": "paid",
+    "description": "Junior Penetration Tester certification course. Learn the fundamentals of ethical hacking, networking, and basic exploitation.",
+    "url": "https://drive.google.com/drive/folders/1maWWbeyvnMgfT_qYbPaE0fC4MMzNkX9T",
+    "thumbnail": "static/ejpt_thumbnail.png",
+    "tags": ["certification", "beginner friendly", "pentesting"]
+  },
+  {
+    "name": "OSINT Framework",
+    "type": "tool",
+    "category": "osint",
+    "price": "free",
+    "description": "Structured, categorized, and straight to the point. No fluff. Just tools.",
+    "url": "https://osintframework.com",
+    "tags": ["recon", "framework", "osint"]
+  },
+  {
+    "name": "OSINT Handbook (2020)",
+    "type": "tool",
+    "category": "osint",
+    "price": "free",
+    "description": "Real methodology. Real investigative workflows. Think strategy, not just tools.",
+    "url": "https://i-intelligence.eu/uploads/public-documents/OSINT_Handbook_2020.pdf",
+    "tags": ["methodology", "handbook", "osint"]
+  },
+  {
+    "name": "The Ultimate OSINT Collection",
+    "type": "tool",
+    "category": "osint",
+    "price": "free",
+    "description": "Massive curated dashboard covering SOCMINT, GEOINT, DNS, breach data & more.",
+    "url": "https://start.me/p/DPYPMz/the-ultimate-osint-collection",
+    "tags": ["collection", "dashboard", "socmint", "geoint"]
+  },
+  {
+    "name": "Bellingcat OSINT Toolkit",
+    "type": "tool",
+    "category": "osint",
+    "price": "free",
+    "description": "Professional-grade tools used in real-world investigations.",
+    "url": "https://bellingcat.gitbook.io/toolkit",
+    "tags": ["toolkit", "investigation", "bellingcat"]
+  },
+  {
+    "name": "Cipher387 OSINT Tools",
+    "type": "tool",
+    "category": "osint",
+    "price": "free",
+    "description": "Practical tools and investigative techniques from active researchers.",
+    "url": "https://cipher387.github.io",
+    "tags": ["tools", "research", "osint"]
+  },
+  {
+    "name": "Cloud Security Mega Collection",
+    "type": "course",
+    "category": "cloud",
+    "price": "free",
+    "description": "An extensive collection of Cloud Security courses, tools, and resources.",
+    "url": "https://t.me/c/1525522289/8769",
+    "tags": ["cloud", "aws", "azure", "security"]
+  }
+]

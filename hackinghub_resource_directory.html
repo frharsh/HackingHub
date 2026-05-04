@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0c0f;
+    --bg2:#0f1318;
+    --bg3:#141920;
+    --card:#111720;
+    --border:#1e2d3d;
+    --accent:#00ff88;
+    --accent2:#00b8ff;
+    --accent3:#ff6b35;
+    --red:#ff2244;
+    --text:#c8d8e8;
+    --muted:#5a7a90;
+    --mono:'Share Tech Mono',monospace;
+    --head:'Rajdhani',sans-serif;
+    --body:'Exo 2',sans-serif;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden}
+
+  /* SCANLINE EFFECT */
+  body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,136,0.01) 2px,rgba(0,255,136,0.01) 4px);pointer-events:none;z-index:9999}
+
+  /* NAV */
+  nav{background:rgba(10,12,15,0.95);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+  .logo{display:flex;align-items:center;gap:14px;cursor:pointer}
+  .glitch-icon{width:42px;height:42px;background:rgba(0,255,136,0.05);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:18px;color:var(--accent);font-weight:700;position:relative;box-shadow:0 0 12px rgba(0,255,136,0.2), inset 0 0 12px rgba(0,255,136,0.1);transition:all 0.3s ease;}
+  .glitch-icon::before, .glitch-icon::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+  .glitch-icon::before{left:2px;text-shadow:-1px 0 var(--red);animation:glitch-1 2s infinite linear alternate-reverse}
+  .glitch-icon::after{left:-2px;text-shadow:-1px 0 var(--accent2);animation:glitch-2 2.5s infinite linear alternate-reverse}
+  @keyframes glitch-1{0%{clip-path:inset(20% 0 80% 0)}20%{clip-path:inset(60% 0 10% 0)}40%{clip-path:inset(40% 0 50% 0)}60%{clip-path:inset(80% 0 5% 0)}80%{clip-path:inset(10% 0 70% 0)}100%{clip-path:inset(30% 0 50% 0)}}
+  @keyframes glitch-2{0%{clip-path:inset(10% 0 60% 0)}20%{clip-path:inset(80% 0 5% 0)}40%{clip-path:inset(30% 0 20% 0)}60%{clip-path:inset(50% 0 30% 0)}80%{clip-path:inset(5% 0 80% 0)}100%{clip-path:inset(40% 0 40% 0)}}
+  .logo:hover .glitch-icon{background:var(--accent);color:#000;box-shadow:0 0 20px rgba(0,255,136,0.6);text-shadow:none}
+  .logo:hover .glitch-icon::before, .logo:hover .glitch-icon::after{display:none}
+  .logo-text{font-family:var(--head);font-size:26px;font-weight:700;letter-spacing:2px;color:#fff}
+  .logo-text span{color:var(--accent);text-shadow:0 0 10px rgba(0,255,136,0.5)}
+  .logo-sub{font-family:var(--mono);font-size:10px;color:var(--accent2);letter-spacing:4px;margin-top:-2px;text-transform:uppercase}
+  .nav-links{display:flex;gap:2px}
+  .nav-links a{font-family:var(--head);font-size:15px;font-weight:600;letter-spacing:1.5px;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:4px;transition:all 0.3s ease;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden}
+  .nav-links a::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transform:skewX(-20deg);transition:all 0.4s ease}
+  .nav-links a:hover::after{left:150%}
+  .nav-links a:hover,.nav-links a.active{color:var(--accent);background:rgba(0,255,136,0.08);text-shadow:0 0 8px rgba(0,255,136,0.6), 0 0 16px rgba(0,255,136,0.3)}
+  .nav-cta{font-family:var(--mono);font-size:13px;font-weight:600;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:8px 18px;border-radius:4px;cursor:pointer;letter-spacing:1px;transition:all 0.2s}
+  .nav-cta:hover{background:var(--accent);color:#000}
+
+  /* HERO STRIP */
+  .hero-strip{background:linear-gradient(90deg,rgba(0,255,136,0.06),rgba(0,184,255,0.04),rgba(255,107,53,0.04));border-bottom:1px solid var(--border);padding:14px 2rem;display:flex;align-items:center;gap:2rem}
+  .hero-stat{text-align:center}
+  .hero-stat .num{font-family:var(--mono);font-size:26px;color:var(--accent);display:block;text-shadow:0 0 12px rgba(0,255,136,0.4)}
+  .hero-stat .label{font-family:var(--head);font-size:13px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  .divider{width:1px;height:36px;background:var(--border)}
+  .terminal-msg{font-family:var(--mono);font-size:14px;color:var(--accent2);flex:1;padding-left:1rem}
+  .cursor{display:inline-block;width:8px;height:13px;background:var(--accent2);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  /* LAYOUT */
+  .layout{display:flex;min-height:calc(100vh - 64px - 60px)}
+
+  /* SIDEBAR */
+  .sidebar{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);padding:1.5rem 1rem;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+  .sidebar-title{font-family:var(--head);font-size:20px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .reset-btn{width:100%;font-family:var(--mono);font-size:12px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px;border-radius:4px;cursor:pointer;letter-spacing:1px;margin-bottom:1.5rem;transition:all 0.2s}
+  .reset-btn:hover{border-color:var(--red);color:var(--red)}
+  .filter-label{font-family:var(--head);font-size:16px;font-weight:600;color:var(--text);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;display:block}
+  .search-box{position:relative;margin-bottom:1.5rem}
+  .search-box input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--body);font-size:14px;padding:10px 10px 10px 32px;border-radius:4px;outline:none;transition:border-color 0.2s}
+  .search-box input:focus{border-color:var(--accent2)}
+  .search-box::before{content:'>';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:14px;color:var(--accent)}
+  .cat-list{display:flex;flex-direction:column;gap:6px}
+  .cat-item{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:4px;cursor:pointer;transition:background 0.15s}
+  .cat-item:hover{background:rgba(0,255,136,0.05)}
+  .cat-item input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}
+  .cat-item label{font-family:var(--body);font-size:14px;color:var(--muted);letter-spacing:0.5px;cursor:pointer}
+  .cat-item.active label{color:var(--accent);font-weight:600}
+
+  /* MAIN */
+  .main{flex:1;padding:1.5rem;overflow:hidden}
+  .results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+  .results-count{font-family:var(--mono);font-size:14px;color:var(--muted)}
+  .results-count span{color:var(--accent);font-size:16px;font-weight:700}
+  .sort-btn{font-family:var(--head);font-size:14px;font-weight:600;background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:4px;cursor:pointer;letter-spacing:1px;transition:all 0.2s}
+  .sort-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+
+  /* CARDS GRID */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.2rem;transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);position:relative;overflow:hidden;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.4)}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background 0.3s}
+  .card:hover{border-color:rgba(0,255,136,0.3);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,255,136,0.08)}
+  .card:hover::before{background:var(--accent)}
+  .card.paid:hover::before{background:var(--accent3)}
+  .card.new:hover::before{background:var(--accent2)}
+
+  .card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+  .card-icon{width:36px;height:36px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .card-star{font-size:14px;color:var(--muted);cursor:pointer;transition:color 0.2s;background:none;border:none;padding:0}
+  .card-star:hover,.card-star.starred{color:var(--accent)}
+
+  .card-name{font-family:var(--head);font-size:22px;font-weight:700;letter-spacing:0.5px;color:#e8f4ff;margin-bottom:6px}
+  .card-type{display:flex;gap:8px;margin-bottom:14px;align-items:center}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1px;padding:4px 8px;border-radius:4px;text-transform:uppercase}
+  .badge-saas{background:rgba(0,184,255,0.1);color:#00b8ff;border:1px solid rgba(0,184,255,0.2)}
+  .badge-free{background:rgba(0,255,136,0.08);color:var(--accent);border:1px solid rgba(0,255,136,0.2)}
+  .badge-paid{background:rgba(255,107,53,0.1);color:var(--accent3);border:1px solid rgba(255,107,53,0.2)}
+  .badge-new{background:rgba(255,34,68,0.1);color:var(--red);border:1px solid rgba(255,34,68,0.2)}
+  .badge-tool{background:rgba(127,0,255,0.1);color:#a855f7;border:1px solid rgba(168,85,247,0.2)}
+
+  .card-desc{font-size:15px;color:var(--text);line-height:1.6;margin-bottom:16px;min-height:50px}
+
+  .card-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--mono);font-size:11px;font-weight:600;color:#549872;background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.1);padding:4px 8px;border-radius:3px;letter-spacing:0.5px;text-transform:uppercase}
+  .tag.red{color:#6a3a3a;background:rgba(255,34,68,0.04);border-color:rgba(255,34,68,0.12)}
+  .tag.blue{color:#3a5a6a;background:rgba(0,184,255,0.04);border-color:rgba(0,184,255,0.12)}
+
+  /* SECTION HEADERS */
+  .section-sep{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:16px 0 8px}
+  .section-sep span{font-family:var(--head);font-size:20px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+  .section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:14px 2rem;display:flex;align-items:center;justify-content:space-between}
+  .footer-text{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1px}
+  .footer-text span{color:var(--accent)}
+  .footer-links{display:flex;gap:1.5rem}
+  .footer-links a{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:1px;cursor:pointer;transition:color 0.2s}
+  .footer-links a:hover{color:var(--accent2)}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 850px) {
+    nav { padding: 1rem; height: auto; flex-direction: column; gap: 1rem; position: relative; }
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .hero-strip { flex-wrap: wrap; justify-content: center; padding: 1rem; gap: 15px; }
+    .hero-stat { flex: 1 1 40%; }
+    .divider { display: none; }
+    .terminal-msg { width: 100%; text-align: center; padding-left: 0; flex: 1 1 100%; }
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; top: 0; border-right: none; border-bottom: 1px solid var(--border); overflow-y: visible; padding-bottom: 2rem; }
+    .main { padding: 1rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .results-bar { flex-direction: column; gap: 1rem; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="glitch-icon" data-text="HH">HH</div>
+    <div>
+      <div class="logo-text">HACKING<span>HUB</span></div>
+      <div class="logo-sub">// system.bypass()</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="active">Resources</a>
+    <a>Tools</a>
+    <a>Courses</a>
+    <a>Labs</a>
+    <a>Writeups</a>
+    <a>Community</a>
+    <a>CTF</a>
+    <a>Jobs</a>
+  </div>
+  <button class="nav-cta">+ Submit Resource</button>
+</nav>
+
+<div class="hero-strip">
+  <div class="hero-stat">
+    <span class="num">120</span>
+    <span class="label">Resources</span>
+  </div>
+  <div class="divider"></div>
+  <div class="hero-stat">
+    <span class="num">100</span>
+    <span class="label">Tools</span>
+  </div>
+  <div class="divider"></div>
+  <div class="hero-stat">
+    <span class="num">30</span>
+    <span class="label">Courses</span>
+  </div>
+  <div class="divider"></div>
+  <div class="hero-stat">
+    <span class="num">24/7</span>
+    <span class="label">Updated</span>
+  </div>
+  <div class="terminal-msg">> Initializing HackingHub resource matrix... <span class="cursor"></span></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">// Filters</div>
+    <button class="reset-btn">⟳ Reset All Filters</button>
+    <div class="filter-label">Keywords</div>
+    <div class="search-box" style="margin-bottom:1.5rem">
+      <input type="text" placeholder="Search resources..." id="searchInput">
+    </div>
+    
+    <div class="filter-label">Category</div>
+    <div class="cat-list">
+      <div class="cat-item" data-filter="category" data-value="web"><input type="checkbox"><label>Web Hacking</label></div>
+      <div class="cat-item" data-filter="category" data-value="network"><input type="checkbox"><label>Network Recon</label></div>
+      <div class="cat-item" data-filter="category" data-value="exploitation"><input type="checkbox"><label>Exploit Dev</label></div>
+      <div class="cat-item" data-filter="category" data-value="learning"><input type="checkbox"><label>CTF & Learning</label></div>
+      <div class="cat-item" data-filter="category" data-value="osint"><input type="checkbox"><label>OSINT</label></div>
+      <div class="cat-item" data-filter="category" data-value="cloud"><input type="checkbox"><label>Cloud Security</label></div>
+    </div>
+    <br>
+    
+    <div class="filter-label">Pricing</div>
+    <div class="cat-list">
+      <div class="cat-item" data-filter="price" data-value="free"><input type="checkbox"><label>Free</label></div>
+      <div class="cat-item" data-filter="price" data-value="freemium"><input type="checkbox"><label>Freemium</label></div>
+      <div class="cat-item" data-filter="price" data-value="paid"><input type="checkbox"><label>Paid</label></div>
+    </div>
+    <br>
+    
+    <div class="filter-label">Type</div>
+    <div class="cat-list">
+      <div class="cat-item" data-filter="type" data-value="tool"><input type="checkbox"><label>Tool</label></div>
+      <div class="cat-item" data-filter="type" data-value="course"><input type="checkbox"><label>Course</label></div>
+      <div class="cat-item" data-filter="type" data-value="lab"><input type="checkbox"><label>Lab</label></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="results-bar">
+      <div class="results-count"><span>0</span> resources found &nbsp;—&nbsp; sorted by newest first</div>
+      <button class="sort-btn">↕ SORT</button>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Dynamically filled by JavaScript via Flask API -->
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-text">HackingHub <span>// Ethical Hacking Resource Directory</span> — For educational use only</div>
+  <div class="footer-links">
+    <a>Submit Resource</a>
+    <a>Discord</a>
+    <a>GitHub</a>
+    <a>About</a>
+    <a>Legal</a>
+  </div>
+</footer>
+
+<script>
+  // Helper to pick an icon based on category
+  function getIcon(category) {
+    const icons = {
+      'network': '🔍',
+      'web': '🕷️',
+      'exploitation': '🧬',
+      'learning': '🎓',
+      'osint': '👁️',
+      'cloud': '☁️'
+    };
+    return icons[category?.toLowerCase()] || '💻';
+  }
+
+  // Render the fetched resources to the grid
+  function renderCards(resources) {
+    const grid = document.querySelector('.cards-grid');
+    grid.innerHTML = '';
+    
+    if(resources.length === 0) {
+      grid.innerHTML = '<div style="color:var(--muted);font-family:var(--mono);grid-column:1/-1">> No resources found matching criteria.</div>';
+      
+      const countSpan = document.querySelector('.results-count span');
+      if(countSpan) countSpan.textContent = 0;
+      return;
+    }
+    
+    resources.forEach(r => {
+      const card = document.createElement('div');
+      card.className = `card ${r.price === 'paid' ? 'paid' : (r.price === 'freemium' ? 'new' : '')}`;
+      
+      let tagsHtml = (r.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+      
+      let priceBadge = '';
+      if(r.price === 'free') priceBadge = `<span class="badge badge-free">Free</span>`;
+      else if(r.price === 'freemium') priceBadge = `<span class="badge badge-free">Freemium</span>`;
+      else priceBadge = `<span class="badge badge-paid" style="text-transform:capitalize">${r.price}</span>`;
+      
+      let typeBadge = `<span class="badge badge-tool" style="text-transform:capitalize">${r.type}</span>`;
+      
+      let thumbnailHtml = r.thumbnail ? `<div style="margin-bottom:12px; border-radius:6px; overflow:hidden; border:1px solid var(--border);"><img src="${r.thumbnail}" style="width:100%; display:block; object-fit:cover; max-height:160px;" alt="${r.name} thumbnail"></div>` : '';
+      let urlHtml = r.url ? `<a href="${r.url}" target="_blank" style="position:absolute; inset:0; z-index:1;"></a>` : '';
+
+      card.innerHTML = `
+          ${urlHtml}
+          <div class="card-header" style="position:relative; z-index:2;">
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <div class="card-icon">${getIcon(r.category)}</div>
+              <div>
+                <div class="card-name">${r.name}</div>
+                <div class="card-type">
+                  ${typeBadge}
+                  ${priceBadge}
+                </div>
+              </div>
+            </div>
+            <button class="card-star" style="position:relative; z-index:3;">☆</button>
+          </div>
+          ${thumbnailHtml}
+          <div class="card-desc" style="position:relative; z-index:2;">${r.description}</div>
+          <div class="card-tags" style="position:relative; z-index:2;">
+            ${tagsHtml}
+          </div>
+      `;
+      grid.appendChild(card);
+    });
+    
+    // Star toggle logic
+    document.querySelectorAll('.card-star').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(btn.classList.contains('starred')){btn.classList.remove('starred');btn.textContent='☆'}
+        else{btn.classList.add('starred');btn.textContent='★'}
+      });
+    });
+    
+    // Update counter
+    const countSpan = document.querySelector('.results-count span');
+    if(countSpan) countSpan.textContent = resources.length;
+  }
+
+  // Fetch from the new Flask Backend
+  function fetchResources() {
+    // Collect active filters
+    const activeFilters = document.querySelectorAll('.cat-item.active');
+    const params = new URLSearchParams();
+    
+    activeFilters.forEach(item => {
+      const filterType = item.getAttribute('data-filter');
+      const filterValue = item.getAttribute('data-value');
+      if (filterType && filterValue) {
+        params.append(filterType, filterValue);
+      }
+    });
+
+    // Make API request
+    let url = 'http://localhost:5000/api/resources';
+    const queryString = params.toString();
+    if(queryString) url += '?' + queryString;
+    
+    fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        // Also apply local keyword search filter if there's text
+        const searchVal = document.getElementById('searchInput').value.toLowerCase();
+        let filteredData = data;
+        if(searchVal) {
+          filteredData = data.filter(r => 
+            r.name.toLowerCase().includes(searchVal) || 
+            r.description.toLowerCase().includes(searchVal)
+          );
+        }
+        renderCards(filteredData);
+      })
+      .catch(err => {
+        console.error('Failed to fetch resources:', err);
+        document.querySelector('.cards-grid').innerHTML = '<div style="color:var(--red);font-family:var(--mono);grid-column:1/-1">> Error connecting to Flask backend. Make sure app.py is running.</div>';
+      });
+  }
+
+  // Top Nav interaction
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      // Update active state
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const text = link.textContent.trim().toLowerCase();
+      
+      // First, reset all filters and search
+      document.querySelectorAll('.cat-item.active').forEach(item => {
+        item.classList.remove('active');
+        const checkbox = item.querySelector('input');
+        if(checkbox) checkbox.checked = false;
+      });
+      const searchInput = document.getElementById('searchInput');
+      if(searchInput) searchInput.value = '';
+
+      // Map nav link to filter value
+      let filterType = null;
+      let filterValue = null;
+
+      if (text === 'tools') {
+        filterType = 'type'; filterValue = 'tool';
+      } else if (text === 'courses') {
+        filterType = 'type'; filterValue = 'course';
+      } else if (text === 'labs') {
+        filterType = 'type'; filterValue = 'lab';
+      } else if (text === 'ctf') {
+        filterType = 'category'; filterValue = 'learning';
+      }
+      
+      if (filterType && filterValue) {
+        // Activate corresponding sidebar item
+        const targetSidebarItem = document.querySelector(`.cat-item[data-filter="${filterType}"][data-value="${filterValue}"]`);
+        if (targetSidebarItem) {
+          targetSidebarItem.classList.add('active');
+          const checkbox = targetSidebarItem.querySelector('input');
+          if(checkbox) checkbox.checked = true;
+        }
+      }
+
+      fetchResources();
+    });
+  });
+
+  // Filter interaction
+  document.querySelectorAll('.cat-item').forEach(item=>{
+    item.addEventListener('click', () => {
+      const checkbox = item.querySelector('input');
+      const filterType = item.getAttribute('data-filter');
+      
+      // If turning ON this item, optionally turn OFF siblings (if backend supports one value per param)
+      if (!item.classList.contains('active')) {
+         document.querySelectorAll(`.cat-item[data-filter="${filterType}"]`).forEach(sibling => {
+            if (sibling !== item) {
+               sibling.classList.remove('active');
+               const sibCheck = sibling.querySelector('input');
+               if(sibCheck) sibCheck.checked = false;
+            }
+         });
+      }
+      
+      // Toggle
+      item.classList.toggle('active');
+      if(checkbox) checkbox.checked = item.classList.contains('active');
+      
+      fetchResources();
+    });
+  });
+
+  // Search input event
+  const searchInput = document.getElementById('searchInput');
+  if(searchInput) {
+    searchInput.addEventListener('input', fetchResources);
+  }
+
+  // Reset filters
+  const resetBtn = document.querySelector('.reset-btn');
+  if(resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-item.active').forEach(item => {
+        item.classList.remove('active');
+        const checkbox = item.querySelector('input');
+        if(checkbox) checkbox.checked = false;
+      });
+      if(searchInput) searchInput.value = '';
+      fetchResources();
+    });
+  }
+
+  // Terminal Msgs
+  const msgs=[
+    '> Scanning resource database...',
+    '> Connecting to Flask API...',
+    '> HackingHub online. Stay legal. Stay ethical.',
+  ];
+  let mi=0;
+  const tm=document.querySelector('.terminal-msg');
+  if(tm){
+    setInterval(()=>{mi=(mi+1)%msgs.length;tm.innerHTML=msgs[mi]+' <span class="cursor"></span>'},3000);
+  }
+
+  // Initial fetch on load
+  fetchResources();
+
+</script>
+</body>
+</html>
